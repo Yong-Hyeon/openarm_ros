@@ -1,0 +1,31 @@
+ros2 launch openarm_half_tesollo_description openarm_half_tesollo_bimanual.launch.py   control_description_package:=openarm_description   control_description_file:=v10.urdf.xacro   runtime_config_package:=openarm_bringup   controllers_file:=openarm_v10_bimanual_controllers.yaml   use_fake_hardware:=true
+
+ros2 action send_goal /right_joint_trajectory_controller/follow_joint_trajectory control_msgs/action/FollowJointTrajectory '{trajectory: {joint_names: ["openarm_right_joint1", "openarm_right_joint2", "openarm_right_joint3", "openarm_right_joint4", "openarm_right_joint5", "openarm_right_joint6", "openarm_right_joint7"], points: [{positions: [-0.5, 0.0, 0.0, 2.0, 0.0, 0.0, 0.0], time_from_start: {sec: 3, nanosec: 0}}]}}'
+
+ros2 action send_goal /left_joint_trajectory_controller/follow_joint_trajectory control_msgs/action/FollowJointTrajectory '{trajectory: {joint_names: ["openarm_left_joint1", "openarm_left_joint2", "openarm_left_joint3", "openarm_left_joint4", "openarm_left_joint5", "openarm_left_joint6", "openarm_left_joint7"], points: [{positions: [0.5, 0.0, 0.0, 2.0, 0.0, 0.0, 0.0], time_from_start: {sec: 3, nanosec: 0}}]}}'
+
+ros2 action send_goal /left_gripper_controller/gripper_cmd   control_msgs/action/GripperCommand   "{command: {position: 0.044, max_effort: 5.0}}"
+
+ros2 launch openarm_bimanual_moveit_config demo.launch.py \
+  gui_description_package:=openarm_half_tesollo_description \
+  gui_description_file:=openarm_half_tesollo_gui.urdf \
+  control_description_package:=openarm_description \
+  control_description_file:=v10.urdf.xacro \
+  runtime_config_package:=openarm_bringup \
+  controllers_file:=openarm_v10_bimanual_controllers.yaml \
+  use_fake_hardware:=true
+  
+ros2 launch openarm_bimanual_moveit_config demo.launch.py \
+  gui_description_package:=openarm_half_tesollo_description \
+  gui_description_file:=openarm_half_tesollo_gui.urdf \
+  control_description_package:=openarm_description \
+  control_description_file:=v10.urdf.xacro \
+  runtime_config_package:=openarm_bringup \
+  controllers_file:=openarm_v10_bimanual_controllers.yaml \
+  use_fake_hardware:=false \
+  left_can_interface:=can1 \
+  right_can_interface:=can0
+
+
+
+
